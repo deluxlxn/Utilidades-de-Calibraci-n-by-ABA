@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<title>Utilidades de Calibración by ABA</title>
+<meta name="claude:search" content="Aplicación móvil de utilidades de calibración by ABA. Incluye escáner de códigos QR con exportación a PDF y Excel, registro de evidencias con fotos exportable a Excel o PDF, calculadora de fechas futuras, glosario de metrología (VIM) un juego de Tetris con récords y una hoja de lecturas de calibración (estándar y para básculas con repetibilidad y excentricidad) exportable a Excel y un cálculo de fecha futura en días hábiles que omite fines de semana y asuetos. Los PDF y Excel generados se pueden enviar por correo. Incluye un formulario para llenar el reporte Servicio en sitio del QMS sobre una plantilla Excel. Diseño moderno con logo de estilo videojuego retro.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1b5fd1"><link rel="icon" href="icon-192.png"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2fb;--bg2:#f8faff;--card:#fff;--tx:#0f1b3d;--mut:#62708f;--pri:#2563eb;--pri2:#7c3aed;--bd:#dde4f2;--sh:0 6px 20px rgba(30,60,140,.10);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1020;--bg2:#121a33;--card:#161f3b;--tx:#eaf0ff;--mut:#9db0d6;--pri:#6ea0ff;--pri2:#a78bfa;--bd:#27345c;--sh:0 6px 20px rgba(0,0,0,.35)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0}
+body{background:linear-gradient(180deg,var(--bg2),var(--bg));background-attachment:fixed;color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+.scr{display:none;max-width:560px;margin:0 auto;padding:18px 16px 40px}.scr.on{display:block}
+#home.on{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:92vh;text-align:center;gap:38px}
+.logo{display:flex;flex-direction:column;align-items:center;gap:16px}
+.qb{width:64px;height:64px;background:#fbbf24;border:4px solid #7c2d12;border-radius:6px;box-shadow:inset -6px -6px 0 #d97706,inset 6px 6px 0 #fde68a,0 8px 0 #7c2d12;display:grid;place-items:center;font:28px/1 'Press Start 2P',monospace;color:#7c2d12;animation:bob 1.6s ease-in-out infinite;margin-bottom:8px}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.lg1{font:clamp(20px,7.4vw,32px)/1.25 'Press Start 2P',monospace;color:#ef4444;text-shadow:-3px -3px 0 #111,3px -3px 0 #111,-3px 3px 0 #111,3px 3px 0 #111,0 7px 0 #111;letter-spacing:1px}
+.lg2{font:clamp(13px,4.4vw,18px)/1.4 'Press Start 2P',monospace;color:#facc15;text-shadow:-2px -2px 0 #111,2px -2px 0 #111,-2px 2px 0 #111,2px 2px 0 #111,0 4px 0 #111}
+.sub{color:var(--mut);font-size:14px;letter-spacing:2px;text-transform:uppercase}
+h2{font-size:22px;font-weight:800;margin:0 0 14px}
+button,.btn{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:0;border-radius:14px;padding:15px 18px;font-size:16px;font-weight:700;cursor:pointer;display:inline-block;text-align:center;box-shadow:0 6px 16px rgba(79,70,229,.28);transition:transform .08s}
+button:active,.btn:active{transform:scale(.97)}
+button.sec,.btn.sec{background:transparent;color:var(--pri);border:1.5px solid var(--pri);box-shadow:none}
+button.red{background:#dc2626}button.sm{padding:9px 13px;font-size:14px;border-radius:10px}
+.big{width:100%;padding:18px;margin-bottom:12px;font-size:17px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+label{display:block;font-size:12px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--mut);margin:10px 0 5px}
+input,textarea,select{width:100%;padding:13px 14px;border:1.5px solid var(--bd);border-radius:12px;font-size:16px;background:var(--bg2);color:var(--tx);font-family:inherit}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--pri);box-shadow:0 0 0 4px rgba(37,99,235,.16)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.back{background:var(--card);color:var(--pri);padding:9px 14px;margin-bottom:14px;font-size:14px;border:1px solid var(--bd);border-radius:999px;box-shadow:none;font-weight:700}
+video{width:100%;border-radius:14px;background:#000;display:block}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--bd);padding:8px 6px;text-align:left}th{color:var(--mut);font-size:12px;text-transform:uppercase}
+.ph{display:flex;gap:8px;margin-top:6px}.ph img{width:84px;height:84px;object-fit:cover;border-radius:12px}
+.msg{font-size:14px;color:var(--mut);margin:6px 0}.res{font-size:26px;font-weight:800;color:var(--pri);margin-top:12px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:116px;padding:14px 8px;font-size:15px;line-height:1.25;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:20px;box-shadow:var(--sh)}
+.tile i{font-style:normal;font-size:34px}
+.mdl{position:fixed;inset:0;background:rgba(5,10,30,.6);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.mdc{background:var(--card);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+details>summary{cursor:pointer}
+</style></head><body>
+<div id="home" class="scr on"><div class="logo"><div class="qb">?</div><div class="lg1">UTILIDADES</div><div class="lg2">by ABA</div><div class="sub">Calibración</div></div><button class="big" style="max-width:260px" onclick="go('menu')">Entrar</button></div>
+
+<div id="menu" class="scr"><button class="back" onclick="go('home')">← Inicio</button><h2>Varias utilidades</h2><div class="menu">
+<button class="tile" onclick="go('qr')"><i>📷</i>Escanear y exportar QR</button>
+<button class="tile" onclick="go('evi')"><i>🖼️</i>Evidencias</button>
+<button class="tile" onclick="go('fec')"><i>📅</i>Cálculo de fechas</button>
+<button class="tile" onclick="go('hab');bL()"><i>🗓️</i>Fecha futura (días hábiles)</button>
+<button class="tile" onclick="go('vim');vr()"><i>📖</i>DEFINICIONES VIM</button>
+<button class="tile" onclick="go('tet');tList();tDraw()"><i>🎮</i>Tetris</button>
+<button class="tile" onclick="go('hoj');hinit()"><i>📋</i>HOJA DE LECTURAS</button>
+<button class="tile" onclick="go('ss');ssInit()"><i>🛠️</i>Servicio en sitio (QMS)</button></div></div>
+
+<div id="qr" class="scr"><button class="back" onclick="stopCam();go('menu')">← Utilidades</button><h2>Escanear y exportar QR</h2>
+<div class="card"><div class="row"><div><label>Status</label><input id="st" placeholder="Ej. Calibrado"></div><div><label>Fecha</label><input id="fe" placeholder="dd/mm/aaaa"></div></div></div>
+<div class="card"><div id="vbox" style="position:relative;display:none"><video id="vid" playsinline muted></video><canvas id="ov" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas></div>
+<label class="btn big" style="display:block;margin:8px 0">📷 Tomar foto de QR(s)<input type="file" accept="image/*" capture="environment" hidden onchange="qrFile(this)"></label>
+<div class="row" style="margin-top:8px"><button id="bcam" onclick="startCam()">Escanear con cámara</button><label class="btn sec" style="margin:0">Fotos / galería<input type="file" accept="image/*" multiple hidden onchange="qrFile(this)"></label><label class="btn" style="margin:0">Grabar video y leer QR<input type="file" accept="video/*" capture="environment" hidden onchange="qrVideo(this)"></label></div>
+<div class="row" style="margin-top:8px"><input id="man" placeholder="Escribe o usa lector Bluetooth/USB" onkeydown="if(event.key==='Enter'){addCode(this.value);this.value=''}"><button class="sec sm" style="flex:0 0 90px" onclick="addCode(man.value);man.value=''">Agregar</button></div>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="dup" style="width:auto">Permitir códigos repetidos</label><div class="msg" id="qm"></div></div>
+<div class="card tw"><table><thead><tr><th>N°</th><th>ID</th><th>Status</th><th>Fecha</th><th></th></tr></thead><tbody id="qb"></tbody></table></div>
+<div class="row"><button onclick="qrPdf()">Generar PDF</button><button onclick="qrXls()">Generar Excel</button></div>
+<input class="mto" type="email" placeholder="Correo destinatario (opcional)" oninput="mt(this)" style="margin-top:10px"><div class="row" style="margin-top:8px"><button class="sec" onclick="em(qrPdf)">✉ Enviar PDF</button><button class="sec" onclick="em(qrXls)">✉ Enviar Excel</button></div>
+<button class="sec sm red" style="margin-top:12px;background:none;color:#c0392b;border:1.5px solid #c0392b" onclick="if(confirm_('¿Borrar toda la lista?'))clearQr()">Borrar lista</button></div>
+
+<div id="evi" class="scr"><button class="back" onclick="go('menu')">← Utilidades</button><h2>Evidencias</h2>
+<div class="card"><label>Nombre del equipo</label><input id="eq"><label>Notas</label><textarea id="no" rows="3"></textarea>
+<div class="row" style="margin-top:10px"><label class="btn sec" style="margin:0">Foto 1<input type="file" accept="image/*" capture="environment" hidden onchange="foto(this,0)"></label><label class="btn sec" style="margin:0">Foto 2<input type="file" accept="image/*" capture="environment" hidden onchange="foto(this,1)"></label></div>
+<div class="ph" id="prev"></div><button style="width:100%;margin-top:12px" onclick="addEq()">Agregar equipo</button></div>
+<div id="lst"></div>
+<div class="row"><button onclick="eviXls()">Exportar Excel</button><button onclick="eviPdf()">Exportar PDF</button></div>
+<input class="mto" type="email" placeholder="Correo destinatario (opcional)" oninput="mt(this)" style="margin-top:10px"><div class="row" style="margin-top:8px"><button class="sec" onclick="em(eviPdf)">✉ Enviar PDF</button><button class="sec" onclick="em(eviXls)">✉ Enviar Excel</button></div></div>
+
+<div id="fec" class="scr"><button class="back" onclick="go('menu')">← Utilidades</button><h2>Cálculo de fechas</h2>
+<div class="card"><label>Fecha inicial</label><input type="date" id="fd"><label>Días a sumar</label><input type="number" id="fn" inputmode="numeric" placeholder="Ej. 365">
+<button style="width:100%;margin-top:12px" onclick="calc()">Calcular</button><div class="res" id="fr"></div></div></div>
+
+<div id="vim" class="scr"><button class="back" onclick="go('menu')">← Utilidades</button><h2>Definiciones VIM</h2>
+<div class="msg">Basado en el VIM 3.ª edición (JCGM 200:2012), la versión publicada vigente; la 4.ª edición aún está en aprobación. Son explicaciones resumidas con palabras propias, no el texto oficial: para citar o auditar usa el VIM oficial (<a href="https://www.bipm.org/en/vim" target="_blank" rel="noopener" style="color:var(--pri)">bipm.org/en/vim</a>).</div>
+<input id="vq" placeholder="Buscar término o palabra..." oninput="vr()">
+<div class="row" id="vch" style="margin:10px 0"></div><div id="vl"></div></div>
+
+<div id="ss" class="scr"><button class="back" onclick="ssBack()">← Utilidades</button>
+<div id="ssu"><h2>Servicio en sitio</h2><div class="card"><div class="msg">Sube la plantilla .xlsx descargada del QMS.</div><label class="btn big" style="display:block;margin-top:10px">Subir plantilla (.xlsx)<input type="file" accept=".xlsx" hidden onchange="ssUp(this)"></label><div class="msg" id="ssm"></div></div></div>
+<div id="ssf" style="display:none"><h2>Servicio en sitio</h2><div class="msg" id="ssg">✓ Guardado automáticamente</div>
+<div class="card"><b>Datos generales</b><label>Fecha del servicio</label><input type="date" id="sf" oninput="ssSet('fecha',this.value)"><div class="msg" id="sfx"></div><label>Departamento</label><input id="sd" oninput="ssSet('dep',this.value)"><label>Proveedor</label><input id="sp" oninput="ssSet('prov',this.value)"><label>Observaciones del servicio</label><textarea id="so" rows="6" oninput="ssSet('obs',this.value)"></textarea></div>
+<div class="card"><b>Equipos</b> <span class="msg" id="sc"></span><div id="sl" style="margin-top:10px"></div><button class="big" style="margin:8px 0 0" onclick="ssAdd()">+ Agregar equipo</button></div>
+<datalist id="stl"><option value="Completado"><option value="Pendiente"><option value="Reprogramado"></datalist>
+<button class="big" onclick="ssPrev()">Finalizar y revisar</button>
+<button class="big sec" onclick="tw(this,'Limpiar formulario / Nuevo reporte',ssNew)">Limpiar formulario / Nuevo reporte</button>
+<button class="back" onclick="ssv('u')">Cambiar plantilla</button></div>
+<div id="ssp" style="display:none"><h2>Vista previa</h2><div class="card" id="spv"></div><div class="card tw"><table id="spt"></table></div>
+<button class="big" onclick="ssDl('x')">Descargar Excel</button><button class="big" onclick="ssDl('p')">Generar y descargar PDF</button>
+<input class="mto" type="email" placeholder="Correo destinatario (opcional)" oninput="mt(this)"><button class="big sec" style="margin-top:10px" onclick="ssMail()">✉ Enviar por correo</button></div></div>
+
+<div id="hab" class="scr"><button class="back" onclick="go('menu')">← Utilidades</button><h2>Fecha futura (días hábiles)</h2>
+<div class="card"><label>Fecha inicial</label><input type="date" id="bd"><label>Días a sumar</label><input type="number" id="bn" inputmode="numeric" min="0" placeholder="Ej. 20">
+<label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="bw" checked style="width:auto">Quitar sábados y domingos</label></div>
+<div class="card"><b>Días que no se cuentan (asuetos, etc.)</b><div class="row"><div><label>Día, o desde</label><input type="date" id="be1"></div><div><label>Hasta (opcional)</label><input type="date" id="be2"></div></div>
+<button class="sec" style="width:100%;margin-top:10px" onclick="bAdd()">Agregar día(s)</button><div class="ph" id="bl" style="flex-wrap:wrap;margin-top:10px"></div></div>
+<button style="width:100%" onclick="bCalc()">Calcular fecha futura</button>
+<div class="card" style="margin-top:12px"><div class="res" id="br"></div><div class="msg" id="bs"></div></div></div>
+
+<div id="hoj" class="scr"><button class="back" onclick="hBack()">← Utilidades</button>
+<div id="hsm"><h2>Hoja de lecturas</h2><button class="tile" style="width:100%;min-height:100px;margin-bottom:12px" onclick="hMode('std')"><i>📄</i>Hoja estándar</button><button class="tile" style="width:100%;min-height:100px" onclick="hMode('bas')"><i>⚖️</i>Básculas</button></div>
+<div id="hfm" style="display:none"><h2 id="hti">Hoja de lecturas</h2>
+<div class="card"><label>Título de la calibración</label><input id="htt"><label>Fecha</label><input type="date" id="hdt"></div>
+<div class="card"><b>Condiciones ambientales</b><div id="hc"></div></div>
+<div class="card"><div class="row"><div><label>Nominales</label><select id="hn" onchange="hb()"></select></div><div><label>Repeticiones</label><select id="hr" onchange="hb()"></select></div></div>
+<label>Orden de lecturas</label><select id="hm" onchange="hb()"><option value="n">Nominal por nominal</option><option value="a">Ascendente / descendente</option></select></div>
+<div class="card tw"><div class="msg" id="hh"></div><table id="ht"></table></div>
+<div id="hbx" style="display:none"></div>
+<button style="width:100%" onclick="hx()">Exportar a Excel</button>
+<input class="mto" type="email" placeholder="Correo destinatario (opcional)" oninput="mt(this)" style="margin-top:10px"><button class="sec" style="width:100%;margin-top:8px" onclick="em(hx)">✉ Enviar Excel por correo</button></div></div>
+
+<div id="tet" class="scr"><button class="back" onclick="tStop();go('menu')">← Utilidades</button><h2>Tetris</h2>
+<div class="msg" id="tinfo"></div>
+<div style="position:relative;max-width:300px;margin:0 auto"><canvas id="tc" width="300" height="600" style="width:100%;border:2px solid var(--bd);border-radius:10px;background:#0d1321;touch-action:none"></canvas>
+<div id="tov" style="display:none;position:absolute;inset:0;background:rgba(0,0,0,.82);color:#fff;padding:18px;border-radius:10px;text-align:center"><h2>Fin del juego</h2><div id="tos"></div><input id="tn" placeholder="Tu nombre" maxlength="14" style="margin:12px 0"><button onclick="tSave()">Guardar récord</button></div></div>
+<div class="row" style="max-width:300px;margin:10px auto"><button onpointerdown="tAct('l')">◀</button><button onpointerdown="tAct('u')">⟳</button><button onpointerdown="tAct('r')">▶</button><button onpointerdown="tAct('d')">▼</button><button onpointerdown="tAct('s')">⤓</button></div>
+<div style="max-width:300px;margin:0 auto"><button style="width:100%" onclick="tNew()">Jugar / Reiniciar</button><h2 style="margin-top:14px">Récords</h2><div id="trl"></div></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const go=n=>{document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===n));scrollTo(0,0)};
+let ask=false;function confirm_(m){return window.__okDel?true:(window.__okDel=true,setTimeout(()=>window.__okDel=false,4000),$('qm').textContent='Pulsa de nuevo "Borrar lista" para confirmar (4 s).',false)}
+const pad=n=>String(n).padStart(2,'0'),fmt=d=>pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear();
+$('fe').value=fmt(new Date());
+let MF=false,MT='';
+function toast(t){let d=$('toast');if(!d){d=document.createElement('div');d.id='toast';d.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#14213d;color:#fff;padding:12px 14px;border-radius:12px;font-size:14px;z-index:50;text-align:center';document.body.appendChild(d)}d.textContent=t;d.style.display='block';clearTimeout(d._t);d._t=setTimeout(()=>d.style.display='none',5000)}
+function mt(e){MT=e.value;document.querySelectorAll('.mto').forEach(x=>x.value=MT)}
+async function em(f){MF=true;try{await f()}finally{MF=false}}
+function mailDlg(fs,sub,body){let o=$('mdl');if(o)o.remove();o=document.createElement('div');o.id='mdl';o.className='mdl';const c=document.createElement('div');c.className='mdc';const h=document.createElement('h2');h.textContent='Enviar por correo';const p=document.createElement('div');p.className='msg';p.textContent=fs.map(f=>f.name).join(', ');c.append(h,p);
+ const mk=(t,cls,fn)=>{const b=document.createElement('button');b.textContent=t;b.className='big '+cls;b.onclick=fn;c.appendChild(b)};
+ const F=fs.map(f=>new File([f.blob],f.name,{type:f.blob.type||(f.name.endsWith('.pdf')?'application/pdf':XT)})),can=!!(navigator.canShare&&navigator.canShare({files:F}));
+ if(can)mk('📤 Compartir con adjunto (Gmail, Outlook…)','',async()=>{try{await navigator.share({files:F,title:sub,text:body});o.remove()}catch(e){if(!e||e.name!=='AbortError')toast('No se pudo compartir. Usa las otras opciones.')}});
+ mk('✉ Abrir correo (sin adjunto)','sec',()=>{const a=document.createElement('a');a.href='mailto:'+MT+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body+'\n\nArchivos: '+fs.map(f=>f.name).join(', '));document.body.appendChild(a);a.click();a.remove()});
+ mk('⬇ Descargar archivo(s)','sec',async()=>{for(const f of fs)await save(f.name,f.blob)});
+ mk('Cerrar','sec',()=>o.remove());
+ const n=document.createElement('div');n.className='msg';n.textContent=can?'"Compartir" envía el archivo adjunto. Con "Abrir correo" primero descarga el archivo y adjúntalo tú.':'Este dispositivo no permite adjuntar desde aquí: descarga el archivo, abre el correo y adjúntalo.';c.appendChild(n);o.appendChild(c);document.body.appendChild(o)}
+async function mailOut(name,blob){MF=false;mailDlg([{name,blob}],'Utilidades de calibración ABA: '+name,'Adjunto el archivo '+name+'.')}
+async function save(name,blob){if(MF)return mailOut(name,blob);try{if(window.claude&&claude.use){const d=await claude.use('downloads');if(!d){alert('Descarga no disponible aquí');return}await d.save({filename:name,data:blob});return}const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}catch(e){if(e&&e.code!=='declined')alert('No se pudo guardar: '+(e.message||e))}}
+
+/* ---- QR ---- */
+let codes=JSON.parse('[]'),stream=null,loop=null,last='',lastT=0;
+function drawQr(){$('qb').innerHTML='';codes.forEach((c,i)=>{const tr=document.createElement('tr');[i+1,c.id,c.st,c.fe].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});const td=document.createElement('td'),b=document.createElement('button');b.textContent='✕';b.className='sm sec';b.onclick=()=>{codes.splice(i,1);drawQr()};td.appendChild(b);tr.appendChild(td);$('qb').appendChild(tr)})}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.frequency.value=900;o.connect(a.destination);o.start();setTimeout(()=>{o.stop();a.close()},90)}catch(e){}}
+function addCode(v){v=(v||'').trim();if(!v)return false;if(!$('dup').checked&&codes.some(c=>c.id===v)){$('qm').textContent='Ya escaneado: '+v;return false}codes.push({id:v,st:$('st').value,fe:$('fe').value});drawQr();$('qm').textContent='✔ #'+codes.length+' agregado: '+v;beep();if(navigator.vibrate)navigator.vibrate(60);return true}
+function clearQr(){codes=[];drawQr()}
+let pops=[],seen=new Map();
+async function startCam(){
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280}}});}catch(e){$('qm').textContent='La cámara no se pudo abrir ('+(e.name||'error')+'). Alternativas: abre el enlace directo en Chrome y permite la cámara, usa "Fotos / galería" o un lector Bluetooth/USB.';return}
+ const v=$('vid'),ov=$('ov'),ox=ov.getContext('2d');v.srcObject=stream;$('vbox').style.display='block';await v.play();$('bcam').textContent='Detener cámara';$('bcam').onclick=stopCam;
+ const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true}),bd=('BarcodeDetector' in window)?new BarcodeDetector({formats:['qr_code']}):null;let n=0;
+ const tick=async()=>{if(!stream)return;if(v.videoWidth){if(cv.width!==v.videoWidth){cv.width=ov.width=v.videoWidth;cv.height=ov.height=v.videoHeight}cx.drawImage(v,0,0);let hits=[];
+   if(bd){try{hits=(await bd.detect(cv)).map(b=>({t:b.rawValue,p:b.cornerPoints}))}catch(e){}}
+   else if(++n%2){for(let k=0;k<6;k++){const im=cx.getImageData(0,0,cv.width,cv.height),q=jsQR(im.data,im.width,im.height);if(!q)break;const L=q.location,P=[L.topLeftCorner,L.topRightCorner,L.bottomRightCorner,L.bottomLeftCorner],xs=P.map(a=>a.x),ys=P.map(a=>a.y);hits.push({t:q.data,p:P});cx.fillStyle='#fff';cx.fillRect(Math.min(...xs)-6,Math.min(...ys)-6,Math.max(...xs)-Math.min(...xs)+12,Math.max(...ys)-Math.min(...ys)+12)}}
+   const now=Date.now();ox.clearRect(0,0,ov.width,ov.height);
+   hits.forEach(h=>{if(!h.t)return;const ls=seen.get(h.t)||0;let added=false;if(now-ls>2500){added=addCode(h.t);if(added&&h.p)pops.push({p:h.p,t0:now})}seen.set(h.t,now);
+    if(!h.p||!h.p.length)return;const ok=codes.some(c=>c.id===h.t);ox.lineWidth=Math.max(4,ov.width/180);ox.lineJoin='round';ox.strokeStyle=ok?'#22c55e':'#f59e0b';ox.fillStyle=ok?'rgba(34,197,94,.28)':'rgba(245,158,11,.25)';
+    ox.beginPath();h.p.forEach((a,i)=>i?ox.lineTo(a.x,a.y):ox.moveTo(a.x,a.y));ox.closePath();ox.fill();ox.stroke()});
+   pops=pops.filter(o=>now-o.t0<700);
+   pops.forEach(o=>{const k=(now-o.t0)/700,xs=o.p.map(a=>a.x),ys=o.p.map(a=>a.y),mx=(Math.min(...xs)+Math.max(...xs))/2,my=(Math.min(...ys)+Math.max(...ys))/2,R=(Math.max(...xs)-Math.min(...xs))*(.5+k*.6);ox.globalAlpha=1-k;ox.strokeStyle='#22c55e';ox.lineWidth=8;ox.beginPath();ox.arc(mx,my,R,0,7);ox.stroke();ox.fillStyle='#22c55e';ox.font='bold '+Math.round(R*.9)+'px sans-serif';ox.textAlign='center';ox.textBaseline='middle';ox.fillText('✓',mx,my);ox.globalAlpha=1})}
+  loop=requestAnimationFrame(tick)};tick()}
+function stopCam(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;cancelAnimationFrame(loop);$('vbox').style.display='none';pops=[];seen.clear();$('bcam').textContent='Escanear con cámara';$('bcam').onclick=startCam}
+function qrFile(i){const fs=[...i.files];i.value='';fs.forEach(f=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');const s=Math.min(1,1200/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);decodeAll(c).then(a=>{a.forEach(addCode);if(!a.length)$('qm').textContent='No se detectó un QR, acerca más la cámara e intenta de nuevo.'})};im.src=URL.createObjectURL(f)})}
+async function decodeAll(c){const x=c.getContext('2d',{willReadFrequently:true});
+ if('BarcodeDetector' in window){try{const r=await new BarcodeDetector({formats:['qr_code']}).detect(c);if(r.length)return r.map(b=>b.rawValue)}catch(e){}}
+ const out=[];for(let k=0;k<30;k++){const d=x.getImageData(0,0,c.width,c.height),q=jsQR(d.data,d.width,d.height);if(!q)break;out.push(q.data);const L=q.location,X=[L.topLeftCorner.x,L.topRightCorner.x,L.bottomLeftCorner.x,L.bottomRightCorner.x],Y=[L.topLeftCorner.y,L.topRightCorner.y,L.bottomLeftCorner.y,L.bottomRightCorner.y],m=8;x.fillStyle='#fff';x.fillRect(Math.min(...X)-m,Math.min(...Y)-m,Math.max(...X)-Math.min(...X)+2*m,Math.max(...Y)-Math.min(...Y)+2*m)}return out}
+async function qrVideo(i){const f=i.files[0];i.value='';if(!f)return;const v=document.createElement('video');v.muted=true;v.playsInline=true;v.src=URL.createObjectURL(f);await new Promise(r=>v.onloadedmetadata=r);const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true}),s=Math.min(1,960/Math.max(v.videoWidth,v.videoHeight));c.width=v.videoWidth*s;c.height=v.videoHeight*s;let n=0,lv='';
+ for(let t=0;t<v.duration;t+=.25){v.currentTime=t;await new Promise(r=>v.onseeked=r);x.drawImage(v,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height),q=jsQR(d.data,d.width,d.height);if(q&&q.data!==lv){lv=q.data;const k=codes.length;addCode(q.data);if(codes.length>k)n++}else if(!q)lv='';$('qm').textContent='Procesando video '+Math.round(t/v.duration*100)+'% · '+n+' nuevos'}
+ $('qm').textContent='Video listo: '+n+' códigos agregados'}
+const rows=()=>codes.map((c,i)=>[i+1,c.id,c.st,c.fe]);
+function qrPdf(){if(!codes.length)return $('qm').textContent='No hay códigos escaneados.';const d=new jspdf.jsPDF();d.text('Códigos QR escaneados',14,15);d.autoTable({startY:22,head:[['N°','ID','Status','Fecha']],body:rows()});save('qr_escaneados.pdf',d.output('blob'))}
+async function qrXls(){if(!codes.length)return $('qm').textContent='No hay códigos escaneados.';const w=new ExcelJS.Workbook(),s=w.addWorksheet('QR');s.columns=[{header:'N°',width:6},{header:'ID',width:40},{header:'Status',width:20},{header:'Fecha',width:14}];s.getRow(1).font={bold:true};rows().forEach(r=>s.addRow(r));save('qr_escaneados.xlsx',new Blob([await w.xlsx.writeBuffer()]))}
+
+/* ---- Evidencias ---- */
+let eqs=[],cur=[null,null];
+function foto(i,k){const f=i.files[0];if(!f)return;const im=new Image();im.onload=()=>{const s=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cur[k]=c.toDataURL('image/jpeg',.8);prev();i.value=''};im.src=URL.createObjectURL(f)}
+function prev(){$('prev').innerHTML='';cur.forEach(u=>{if(u){const m=document.createElement('img');m.src=u;$('prev').appendChild(m)}})}
+function addEq(){const n=$('eq').value.trim();if(!n){alert('Escribe el nombre del equipo');return}eqs.push({n,t:$('no').value,p:cur.filter(Boolean)});$('eq').value='';$('no').value='';cur=[null,null];prev();lst()}
+function lst(){$('lst').innerHTML='';eqs.forEach((e,i)=>{const d=document.createElement('div');d.className='card';const b=document.createElement('b');b.textContent=e.n;const t=document.createElement('div');t.className='msg';t.textContent=e.t;const p=document.createElement('div');p.className='ph';e.p.forEach(u=>{const m=document.createElement('img');m.src=u;p.appendChild(m)});const x=document.createElement('button');x.textContent='Quitar';x.className='sm sec';x.style.marginTop='8px';x.onclick=()=>{eqs.splice(i,1);lst()};d.append(b,t,p,x);$('lst').appendChild(d)})}
+async function eviXls(){if(!eqs.length)return alert('Agrega al menos un equipo');const w=new ExcelJS.Workbook(),s=w.addWorksheet('Evidencias');s.columns=[{header:'EQUIPO',width:28},{header:'NOTAS',width:40},{header:'EVIDENCIA',width:60}];s.getRow(1).font={bold:true};
+ eqs.forEach((e,i)=>{const r=s.addRow([e.n,e.t,'']);r.height=160;r.alignment={vertical:'top',wrapText:true};e.p.forEach((u,k)=>{const id=w.addImage({base64:u,extension:'jpeg'});s.addImage(id,{tl:{col:2+k*.5,row:i+1},ext:{width:200,height:200}})})});
+ save('evidencias.xlsx',new Blob([await w.xlsx.writeBuffer()]))}
+function eviPdf(){if(!eqs.length)return alert('Agrega al menos un equipo');const d=new jspdf.jsPDF();let y=14;
+ const head=()=>{d.setFillColor(27,95,209);d.rect(10,y,190,8,'F');d.setTextColor(255);d.setFontSize(11);d.text('EQUIPO',12,y+5.5);d.text('NOTAS',52,y+5.5);d.text('EVIDENCIA',112,y+5.5);d.setTextColor(0);y+=8};
+ head();eqs.forEach(e=>{if(y+50>285){d.addPage();y=14;head()}d.rect(10,y,190,50);d.line(50,y,50,y+50);d.line(110,y,110,y+50);d.setFontSize(10);d.text(d.splitTextToSize(e.n,36).slice(0,10),12,y+6);d.text(d.splitTextToSize(e.t||'',56).slice(0,10),52,y+6);e.p.forEach((u,k)=>d.addImage(u,'JPEG',112+k*44,y+3.5,43,43));y+=50});
+ save('evidencias.pdf',d.output('blob'))}
+
+/* ---- VIM ---- */
+const CH=['Magnitudes y unidades','Mediciones','Dispositivos de medida','Propiedades de los dispositivos de medida','Patrones de medida'];
+const VIM=[
+[1,'Magnitud','Propiedad de un fenómeno, cuerpo o sustancia que se puede expresar con un número y una referencia (una unidad, un procedimiento o un material de referencia).'],
+[1,'Magnitud de base','Cada una de las magnitudes elegidas por convención como independientes entre sí: longitud, masa, tiempo, corriente eléctrica, temperatura, cantidad de sustancia e intensidad luminosa.'],
+[1,'Magnitud derivada','Magnitud que se define a partir de las magnitudes de base, como la velocidad o la fuerza.'],
+[1,'Unidad de medida','Magnitud concreta, definida y adoptada por convención, con la que se comparan otras de su misma clase para expresar su valor.'],
+[1,'Sistema Internacional de Unidades (SI)','Sistema de unidades basado en siete unidades de base (m, kg, s, A, K, mol, cd), sus unidades derivadas y sus prefijos.'],
+[1,'Valor de una magnitud','Expresión de la magnitud de un objeto concreto mediante un número acompañado de una referencia, normalmente una unidad.'],
+[2,'Medición','Proceso para obtener experimentalmente uno o varios valores que se pueden atribuir razonablemente a una magnitud.'],
+[2,'Metrología','Ciencia de las mediciones y de sus aplicaciones.'],
+[2,'Mensurando','La magnitud que se quiere medir.'],
+[2,'Procedimiento de medida','Descripción detallada de cómo realizar una medición, siguiendo un principio y un método de medida determinados.'],
+[2,'Resultado de medida','Conjunto de valores atribuidos al mensurando junto con la información pertinente, como su incertidumbre.'],
+[2,'Valor verdadero','Valor coherente con la definición de la magnitud. En la práctica no se puede conocer con exactitud.'],
+[2,'Valor convencional','Valor que se atribuye a una magnitud por acuerdo, para un fin determinado.'],
+[2,'Exactitud de medida','Cercanía entre un valor medido y el valor verdadero del mensurando. Es cualitativa: no se expresa con un número.'],
+[2,'Veracidad de medida','Cercanía entre el promedio de muchos valores medidos repetidos y un valor de referencia.'],
+[2,'Precisión de medida','Cercanía entre los valores obtenidos al medir repetidamente el mismo objeto en condiciones especificadas.'],
+[2,'Error de medida','Diferencia entre el valor medido y un valor de referencia.'],
+[2,'Error sistemático','Parte del error que permanece constante o varía de forma predecible al repetir la medición.'],
+[2,'Error aleatorio','Parte del error que varía de forma impredecible al repetir la medición.'],
+[2,'Repetibilidad','Precisión cuando se repite la medición con el mismo procedimiento, operador, sistema y lugar, en un lapso corto.'],
+[2,'Reproducibilidad','Precisión cuando la medición se hace en condiciones distintas: otros lugares, operadores o sistemas de medida.'],
+[2,'Incertidumbre de medida','Parámetro no negativo que caracteriza la dispersión de los valores que se atribuyen razonablemente al mensurando.'],
+[2,'Incertidumbre típica','Incertidumbre de medida expresada como una desviación típica.'],
+[2,'Incertidumbre expandida','Incertidumbre típica combinada multiplicada por un factor mayor que uno.'],
+[2,'Factor de cobertura','Número mayor que uno que multiplica la incertidumbre típica combinada para obtener la expandida; con k = 2 el nivel es de aproximadamente 95 %.'],
+[2,'Corrección','Compensación de un efecto sistemático estimado.'],
+[2,'Calibración','Operación que, bajo condiciones especificadas, primero relaciona los valores de unos patrones con las indicaciones del instrumento, y después usa esa relación para obtener un resultado de medida a partir de una indicación. No es lo mismo que ajustar.'],
+[2,'Trazabilidad metrológica','Propiedad de un resultado de medida que se puede relacionar con una referencia mediante una cadena ininterrumpida de calibraciones, cada una con su incertidumbre.'],
+[2,'Verificación','Aportar evidencia objetiva de que algo cumple los requisitos especificados.'],
+[2,'Validación','Verificación de que los requisitos especificados son adecuados para el uso previsto.'],
+[3,'Instrumento de medida','Dispositivo que se usa para realizar mediciones, solo o junto con otros dispositivos.'],
+[3,'Sistema de medida','Conjunto de uno o más instrumentos y otros elementos ensamblados para medir magnitudes de clases determinadas.'],
+[3,'Sensor','Elemento de un sistema de medida que recibe directamente el efecto del fenómeno que se mide.'],
+[3,'Transductor de medida','Dispositivo que convierte una magnitud de entrada en otra de salida según una relación conocida.'],
+[3,'Medida materializada','Dispositivo que reproduce de forma permanente valores de una o varias magnitudes, como una pesa o un bloque patrón.'],
+[4,'Indicación','Valor que muestra o entrega un instrumento o sistema de medida.'],
+[4,'Intervalo de medida','Conjunto de valores de una magnitud que un instrumento puede medir con una incertidumbre especificada.'],
+[4,'Resolución','Menor variación de la magnitud medida que produce un cambio perceptible en la indicación.'],
+[4,'Sensibilidad','Cociente entre el cambio en la indicación y el cambio correspondiente en la magnitud medida.'],
+[4,'Estabilidad','Capacidad de un instrumento de conservar sus propiedades metrológicas durante el tiempo.'],
+[4,'Deriva instrumental','Variación continua de la indicación con el tiempo que no se debe a un cambio en la magnitud medida.'],
+[4,'Error máximo permitido','Valor extremo del error que las especificaciones o reglamentos admiten para un instrumento.'],
+[4,'Clase de exactitud','Clase de instrumentos que cumplen ciertos requisitos metrológicos para mantener los errores dentro de límites.'],
+[4,'Error de indicación','Indicación de un instrumento menos un valor de referencia.'],
+[4,'Curva de calibración','Expresión, en tabla o gráfica, de la relación entre la indicación y el valor medido correspondiente.'],
+[4,'Umbral de discriminación','Mayor cambio de la magnitud medida que no produce un cambio detectable en la indicación.'],
+[4,'Límite de detección','Valor medido para el cual la probabilidad de un falso positivo y de un falso negativo está especificada.'],
+[5,'Patrón de medida','Realización de la definición de una magnitud, con un valor e incertidumbre conocidos, que se usa como referencia.'],
+[5,'Patrón internacional','Patrón reconocido por acuerdo internacional como base para fijar otros patrones de la misma magnitud en todo el mundo.'],
+[5,'Patrón nacional','Patrón reconocido por una autoridad nacional como base para fijar los demás patrones de la magnitud en ese país.'],
+[5,'Patrón primario','Patrón establecido mediante un procedimiento de referencia primario, o creado como objeto elegido por convención.'],
+[5,'Patrón secundario','Patrón establecido por calibración frente a un patrón primario de la misma magnitud.'],
+[5,'Patrón de referencia','Patrón de la mejor calidad disponible en un lugar u organización, del cual se derivan las mediciones allí realizadas.'],
+[5,'Patrón de trabajo','Patrón que se usa habitualmente para calibrar o verificar instrumentos y sistemas de medida.'],
+[5,'Material de referencia','Material suficientemente homogéneo y estable respecto a propiedades especificadas, adecuado para su uso en mediciones.'],
+[5,'Material de referencia certificado','Material de referencia acompañado de un certificado con valores de sus propiedades, sus incertidumbres y su trazabilidad.']];
+let vc=0;const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function vr(){const q=fold($('vq').value.trim()),C=$('vch'),L=$('vl');C.innerHTML='';L.innerHTML='';
+ ['Todos',...CH].forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.className='sm'+(i===vc?'':' sec');b.onclick=()=>{vc=i;vr()};C.appendChild(b)});
+ let cap=-1,k=0;VIM.filter(e=>(!vc||e[0]===vc)&&(!q||fold(e[1]+' '+e[2]).includes(q))).sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1],'es')).forEach(e=>{k++;
+  if(e[0]!==cap){cap=e[0];const h=document.createElement('div');h.className='msg';h.style.cssText='font-weight:700;margin-top:14px';h.textContent=e[0]+'. '+CH[e[0]-1];L.appendChild(h)}
+  const d=document.createElement('details');d.className='card';d.open=!!q;const s=document.createElement('summary');s.style.fontWeight='600';s.textContent=e[1];const p=document.createElement('div');p.className='msg';p.textContent=e[2];d.append(s,p);L.appendChild(d)});
+ if(!k)L.textContent='Sin resultados. Prueba con otra palabra.'}
+
+/* ---- Servicio en sitio ---- */
+const XT='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+let SS={fecha:'',dep:'',prov:'',obs:'',eq:[]},TPL=null,SSV='u';
+const sn=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().trim(),mc=c=>c.master||c,ssD=s=>s?s.split('-').reverse().join('/'):'';
+function tw(b,t,f){if(b._a){clearTimeout(b._t);b._a=0;b.textContent=t;f();return}b._a=1;b.textContent='¿Seguro? Toca otra vez';b._t=setTimeout(()=>{b._a=0;b.textContent=t},4000)}
+function ctext(c){const v=c.value;if(v==null)return'';if(typeof v==='object'){if(v.richText)return v.richText.map(t=>t.text).join('');if(v.result!=null)return String(v.result);if(v.text)return String(v.text);return''}return String(v)}
+function ab2b64(ab){let s='';const u=new Uint8Array(ab);for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)}
+function b642ab(b){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer}
+function ssPick(wb){return wb.worksheets.find(w=>{let f=false;w.eachRow(r=>r.eachCell(c=>{if(/<\s*llenar/i.test(ctext(c)))f=true}));return f})||wb.worksheets[0]}
+function ssScan(ws){const cells=[];ws.eachRow({includeEmpty:false},(row,r)=>row.eachCell({includeEmpty:false},(c,k)=>{if(mc(c).address!==c.address)return;const t=ctext(c);if(t!=='')cells.push({c,r,k,t,n:sn(t)})}));
+ const rows={};cells.forEach(x=>(rows[x.r]=rows[x.r]||[]).push(x));
+ const hk=Object.keys(rows).map(Number).sort((a,b)=>a-b).find(r=>rows[r].some(x=>/DESCRIPCION/.test(x.n))&&rows[r].some(x=>/VENCIMIENTO/.test(x.n)));
+ if(!hk)throw new Error('tabla');const hr=hk,R=rows[hr],f=re=>(R.find(x=>re.test(x.n))||{}).k,col={id:f(/^ID/),desc:f(/DESCRIPCION/),ven:f(/VENCIMIENTO/),rn:f(/RECALL/),st:f(/STATUS/),det:f(/DETALLES/)};
+ if(Object.values(col).some(v=>!v))throw new Error('columnas');
+ const map={};cells.forEach(x=>{if(x.r>hr&&x.k<col.id&&/^\d{1,2}$/.test(x.t)){const n=+x.t;if(n>=1&&n<=51&&!map[n])map[n]=x.r}});
+ const mv=Object.values(map),lr=mv.length?Math.max(...mv):hr+51;return{cells,hr,lr,col,map}}
+async function ssBuild(){const wb=new ExcelJS.Workbook();await wb.xlsx.load(TPL.slice(0));const ws=ssPick(wb),S=ssScan(ws),W=[],ds=ssD(SS.fecha),inT=x=>x.r>=S.hr&&x.r<=S.lr,RX=/<\s*llenar\s*>/i;
+ const fill=(c,v,re)=>{re=re||RX;const m=mc(c),x=m.value;if(x&&typeof x==='object'&&x.richText){const rt=x.richText.map(q=>({font:q.font,text:q.text}));let ok=false;rt.forEach(q=>{if(!ok&&re.test(q.text)){q.text=q.text.replace(re,v);ok=true}});if(!ok){const j=rt.map(q=>q.text).join('').replace(re,v);rt.length=1;rt[0].text=j}m.value={richText:rt}}else{const j=String(ctext(m)).replace(re,v);m.value=j===''?null:j}};
+ const wrap=(c,v)=>{const m=mc(c);m.alignment=Object.assign({},m.alignment,{wrapText:true,vertical:'top'});const row=ws.getRow(m.row),ln=String(v).split('\n').reduce((a,t)=>a+Math.max(1,Math.ceil(t.length/90)),0);row.height=Math.min(409,Math.max(row.height||15,15*(ln+1)))};
+ let okF=false;S.cells.forEach(x=>{const re=/<\s*llenar\s+fecha\s*>/i;if(re.test(x.t)){fill(x.c,ds,re);okF=true}});if(!okF)W.push('fecha');
+ const PH=S.cells.filter(x=>RX.test(x.t)&&!inT(x)),used=new Set(),fr=()=>PH.filter(p=>!used.has(p)),put=(T,k,val)=>{used.add(T);fill(T.c,val);if(k==='obs')wrap(T.c,val)},a6=PH.find(p=>p.c.address==='A6'),pend=[],ORD=['dep','prov','obs'];
+ [['obs','OBSERVACIONES',SS.obs],['dep','DEPARTAMENTO',SS.dep],['prov','PROVEEDOR',SS.prov]].forEach(([k,lab,val])=>{
+  let T=(k==='obs'&&a6)?a6:fr().find(p=>p.n.startsWith(lab)||(k==='obs'&&p.n.includes('OBSERVACIONES')));
+  if(!T){const L=S.cells.find(x=>!inT(x)&&x.t.length<70&&x.n.startsWith(lab)&&!RX.test(x.t));
+   if(L)T=fr().filter(p=>p.r===L.r&&p.k>L.k).sort((a,b)=>a.k-b.k)[0]||fr().filter(p=>p.k===L.k&&p.r>L.r).sort((a,b)=>a.r-b.r)[0]||fr().filter(p=>p.r>L.r).sort((a,b)=>a.r-b.r||a.k-b.k)[0]}
+  if(T)put(T,k,val);else pend.push([k,val])});
+ pend.sort((a,b)=>ORD.indexOf(a[0])-ORD.indexOf(b[0])).forEach(([k,val])=>{const T=fr().sort((a,b)=>a.r-b.r||a.k-b.k)[0];if(T)put(T,k,val);else W.push(k)});
+ for(let n=1;n<=51;n++){const row=S.map[n]||S.hr+n,e=SS.eq[n-1];['id','desc','ven','rn','st','det'].forEach(c=>{const cell=mc(ws.getRow(row).getCell(S.col[c]));if(e)cell.value=(c==='ven'?ssD(e.ven):e[c])||null;else if(/<\s*llenar/i.test(ctext(cell)))cell.value=null})}
+ const clean=c=>{const m=mc(c),x=m.value,re=/<\s*llenar[^>]*>/gi;if(x&&typeof x==='object'&&x.richText){m.value={richText:x.richText.map(q=>({font:q.font,text:q.text.replace(re,'')}))}}else{const j=String(ctext(m)).replace(re,'').trim();m.value=j||null}};
+ ws.eachRow(row=>row.eachCell({includeEmpty:false},c=>{if(mc(c).address!==c.address)return;if(/<\s*llenar/i.test(ctext(c)))clean(c)}));
+ return{buf:await wb.xlsx.writeBuffer(),W}}
+async function ssPdf(){const wb=new ExcelJS.Workbook();await wb.xlsx.load(TPL.slice(0));const S=ssScan(ssPick(wb));
+ const grp=a=>{const g={};a.forEach(x=>(g[x.r]=g[x.r]||[]).push(x));return Object.keys(g).map(Number).sort((a,b)=>a-b).map(r=>g[r].sort((a,b)=>a.k-b.k).map(x=>x.t.replace(/<[^>]*>/g,'').trim()).filter(Boolean).join('  ')).filter(Boolean)},skip=/^(FECHA|DEPARTAMENTO|PROVEEDOR|OBSERVACIONES)/,nl=x=>!/<\s*llenar/i.test(x.t);
+ const head=grp(S.cells.filter(x=>x.r<S.hr&&nl(x)&&!skip.test(x.n))),foot=grp(S.cells.filter(x=>x.r>S.lr&&nl(x)));
+ const d=new jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'}),W=297,M=12;let y=12;
+ d.setFont('helvetica','bold');head.forEach((t,i)=>{d.setFontSize(i?9:14);d.setTextColor(20,33,61);const L=d.splitTextToSize(t,W-2*M);d.text(L,W/2,y,{align:'center'});y+=L.length*(i?4:6)+1});y+=2;
+ d.autoTable({startY:y,margin:{left:M,right:M},theme:'grid',body:[['Fecha del servicio',ssD(SS.fecha)],['Departamento',SS.dep],['Proveedor',SS.prov],['Observaciones',SS.obs]],styles:{fontSize:9,cellPadding:1.8,textColor:20},columnStyles:{0:{fontStyle:'bold',cellWidth:42,fillColor:[232,238,250]}}});
+ d.autoTable({startY:d.lastAutoTable.finalY+5,margin:{left:M,right:M},theme:'grid',head:[['No.','ID#','DESCRIPCIÓN','FECHA DE VENCIMIENTO','RECALL O NUEVO?','STATUS DEL SERVICIO','DETALLES DE LOS EQUIPOS']],body:SS.eq.map((e,i)=>[i+1,e.id,e.desc,ssD(e.ven),e.rn,e.st,e.det]),headStyles:{fillColor:[27,95,209],halign:'center',fontSize:8},styles:{fontSize:8,cellPadding:1.6,valign:'middle',textColor:20},columnStyles:{0:{cellWidth:10,halign:'center'},3:{cellWidth:28},4:{cellWidth:24}}});
+ y=d.lastAutoTable.finalY+6;d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(60);
+ foot.forEach(t=>{const L=d.splitTextToSize(t,W-2*M);if(y+L.length*3.6>200){d.addPage();y=14}d.text(L,M,y);y+=L.length*3.6+1.5});return d.output('blob')}
+const ssName=()=>'Reporte_Servicio_Sitio_'+(SS.fecha?ssD(SS.fecha).replace(/\//g,'-'):'sin-fecha')+'_'+(SS.prov||'sin-proveedor').trim().replace(/[^\w-]+/g,'_');
+function ssWarn(W){const N={fecha:'la fecha',dep:'Departamento',prov:'Proveedor',obs:'Observaciones'};if(W.length)toast('No encontré dónde poner: '+W.map(k=>N[k]).join(', ')+'. Revisa el Excel.')}
+async function ssDl(t){try{if(t==='x'){const x=await ssBuild();ssWarn(x.W);await save(ssName()+'.xlsx',new Blob([x.buf],{type:XT}))}else await save(ssName()+'.pdf',await ssPdf())}catch(e){toast('No se pudo generar: '+(e.message||e))}}
+async function ssMail(){try{toast('Generando archivos…');const x=await ssBuild(),p=await ssPdf(),nm=ssName();ssWarn(x.W);
+ mailDlg([{name:nm+'.xlsx',blob:new Blob([x.buf],{type:XT})},{name:nm+'.pdf',blob:p}],'Servicio en sitio '+ssD(SS.fecha)+(SS.prov?' - '+SS.prov:''),'Adjunto el reporte de servicio en sitio.\n\nRecordatorio: el status se envía a más tardar un día después del servicio entre semana, o el lunes si el servicio fue en fin de semana.')}catch(e){toast('No se pudo generar: '+(e.message||e))}}
+function ssv(x){['u','f','p'].forEach(k=>$('ss'+k).style.display=k===x?'block':'none');SSV=x;scrollTo(0,0)}
+function ssBack(){if(SSV==='p')ssv('f');else go('menu')}
+function ssSave(){try{localStorage.setItem('ss_data',JSON.stringify(SS));$('ssg').textContent='✓ Guardado automáticamente'}catch(e){$('ssg').textContent='⚠ No se pudo guardar en este navegador'}}
+function ssSet(k,v){SS[k]=v;if(k==='fecha')$('sfx').textContent=ssD(v);ssSave()}
+function ssFill(){$('sf').value=SS.fecha;$('sfx').textContent=ssD(SS.fecha);$('sd').value=SS.dep;$('sp').value=SS.prov;$('so').value=SS.obs}
+function ssInit(){try{const d=localStorage.getItem('ss_data');if(d)SS=Object.assign({fecha:'',dep:'',prov:'',obs:'',eq:[]},JSON.parse(d));const t=localStorage.getItem('ss_tpl');if(t&&!TPL)TPL=b642ab(t)}catch(e){}ssFill();ssRender();ssv(TPL?'f':'u')}
+async function ssUp(i){const f=i.files[0];i.value='';if(!f)return;$('ssm').textContent='Leyendo plantilla...';try{const ab=await f.arrayBuffer(),wb=new ExcelJS.Workbook();await wb.xlsx.load(ab.slice(0));ssScan(ssPick(wb));TPL=ab;try{localStorage.setItem('ss_tpl',ab2b64(ab))}catch(e){toast('Plantilla cargada, pero solo queda en memoria (archivo grande).')}$('ssm').textContent='';ssFill();ssRender();ssv('f')}catch(e){$('ssm').textContent='No pude reconocer la tabla de equipos en ese archivo. Verifica que sea la plantilla Servicio en sitio (.xlsx).'}}
+function ssAdd(){if(SS.eq.length>=51){toast('Máximo 51 equipos');return}SS.eq.push({id:'',desc:'',ven:'',rn:'',st:'',det:''});ssSave();ssRender(true)}
+function ssNew(){SS={fecha:'',dep:'',prov:'',obs:'',eq:[]};ssSave();ssFill();ssRender()}
+function ssRender(ol){const L=$('sl');L.innerHTML='';$('sc').textContent=SS.eq.length+' / 51';
+ SS.eq.forEach((e,i)=>{const d=document.createElement('details'),s=document.createElement('summary');d.className='card';d.style.marginBottom='8px';s.style.fontWeight='600';const sum=()=>{s.textContent=(i+1)+' · '+(e.id||'Sin ID')+(e.desc?' — '+e.desc:'')};sum();d.appendChild(s);if(ol&&i===SS.eq.length-1)d.open=true;
+  const fld=(lab,key,kind)=>{const w=document.createElement('div'),l=document.createElement('label');l.textContent=lab;let n;
+   if(kind==='sel'){n=document.createElement('select');['','RECALL','NUEVO','OTRO'].forEach(o=>n.add(new Option(o||'Selecciona',o)))}
+   else if(kind==='area'){n=document.createElement('textarea');n.rows=3}
+   else{n=document.createElement('input');if(kind==='date')n.type='date';if(kind==='list')n.setAttribute('list','stl')}
+   n.value=e[key]||'';const h=()=>{e[key]=n.value;ssSave();sum()};n.oninput=h;n.onchange=h;w.append(l,n);return w};
+  [['ID#','id'],['DESCRIPCIÓN','desc'],['FECHA DE VENCIMIENTO','ven','date'],['RECALL O NUEVO?','rn','sel'],['STATUS DEL SERVICIO','st','list'],['DETALLES DE LOS EQUIPOS','det','area']].forEach(a=>d.appendChild(fld(a[0],a[1],a[2])));
+  const b=document.createElement('button');b.textContent='Eliminar equipo';b.className='sm sec';b.style.cssText='margin-top:12px;color:#c0392b;border-color:#c0392b';b.onclick=()=>tw(b,'Eliminar equipo',()=>{SS.eq.splice(i,1);ssSave();ssRender()});d.appendChild(b);L.appendChild(d)});
+ if(ol&&L.lastElementChild)L.lastElementChild.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function ssPrev(){if(!TPL){ssv('u');return}const V=$('spv');V.innerHTML='';[['Fecha del servicio',ssD(SS.fecha)],['Departamento',SS.dep],['Proveedor',SS.prov],['Observaciones',SS.obs]].forEach(([k,v])=>{const d=document.createElement('div');d.style.margin='6px 0';const b=document.createElement('b');b.textContent=k+': ';const s=document.createElement('span');s.textContent=v||'—';s.style.whiteSpace='pre-wrap';d.append(b,s);V.appendChild(d)});
+ const T=$('spt');T.innerHTML='';const hd=document.createElement('tr');['No.','ID#','Descripción','Vencimiento','Recall/Nuevo','Status','Detalles'].forEach(t=>{const h=document.createElement('th');h.textContent=t;hd.appendChild(h)});T.appendChild(hd);
+ SS.eq.forEach((e,i)=>{const r=document.createElement('tr');[i+1,e.id,e.desc,ssD(e.ven),e.rn,e.st,e.det].forEach(v=>{const c=document.createElement('td');c.textContent=v;r.appendChild(c)});T.appendChild(r)});ssv('p')}
+
+/* ---- Fecha futura con días hábiles ---- */
+let BX=new Set();const DN=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],bk=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),bp=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+function bAdd(){const a=$('be1').value,z=$('be2').value||a;if(!a)return;const d=bp(a),e=bp(z);if(e<d){$('bs').textContent='La fecha final debe ser igual o posterior a la inicial.';return}$('bs').textContent='';for(let i=0;d<=e&&i<366;i++){BX.add(bk(d));d.setDate(d.getDate()+1)}$('be1').value='';$('be2').value='';bL()}
+function bL(){const L=$('bl');L.innerHTML='';[...BX].sort().forEach(k=>{const b=document.createElement('button');b.className='sm sec';b.textContent=fmt(bp(k))+' ✕';b.onclick=()=>{BX.delete(k);bL()};L.appendChild(b)});if(!BX.size)L.textContent='Ninguno agregado.'}
+function bCalc(){const v=$('bd').value,n=parseInt($('bn').value,10);if(!v||isNaN(n)||n<0){$('br').textContent='Elige la fecha inicial y los días a sumar.';$('bs').textContent='';return}
+ const d=bp(v),w=$('bw').checked;let c=0,sw=0,se=0,t=0;while(c<n&&t<100000){d.setDate(d.getDate()+1);t++;const g=d.getDay();if(w&&(g===0||g===6)){sw++;continue}if(BX.has(bk(d))){se++;continue}c++}
+ $('br').textContent='Fecha futura: '+fmt(d)+' ('+DN[d.getDay()]+')';$('bs').textContent='Días naturales transcurridos: '+t+' · Fines de semana omitidos: '+sw+' · Días extra omitidos: '+se+'. El día inicial no se cuenta.'}
+
+/* ---- Hoja de lecturas ---- */
+let HN=[],HL=[],ord=[];
+const hnum=s=>{s=String(s).trim().replace(',','.');return s===''?NaN:Number(s)},hv=s=>{const x=hnum(s);return isNaN(x)?String(s).trim():x};
+let HM='std',HV='m',RP=[{n:'',l:Array(10).fill('')},{n:'',l:Array(10).fill('')}],EX={n:'',l:Array(6).fill('')},HXI=[];
+function hs(v){$('hsm').style.display=v==='m'?'block':'none';$('hfm').style.display=v==='m'?'none':'block';HV=v;scrollTo(0,0)}
+function hinit(){hs('m')}
+function hBack(){if(HV==='f')hs('m');else go('menu')}
+function hMode(m){HM=m;if(!$('hc').innerHTML)hsetup();$('hbx').style.display=m==='bas'?'block':'none';$('hti').textContent=m==='bas'?'Básculas':'Hoja estándar';hb();hs('f')}
+function hsetup(){$('hc').innerHTML=[['Temperatura','°C'],['Humedad','%HR'],['Presión','hPa']].map(([t,u],i)=>'<div class="row"><div><label>'+t+' inicial</label><input id="c'+i+'i" inputmode="decimal"></div><div><label>'+t+' final</label><input id="c'+i+'f" inputmode="decimal"></div><div style="flex:0 0 72px"><label>Unidad</label><input id="c'+i+'u" value="'+u+'"></div></div>').join('');
+ for(let i=1;i<=20;i++)$('hn').add(new Option(i,i,0,i===5));for(let i=1;i<=10;i++)$('hr').add(new Option(i,i,0,i===3));$('hdt').value=bk(new Date());hxb()}
+function hxb(){const B=$('hbx');B.innerHTML='';HXI=[];
+ const blk=(title,o,len)=>{const c=document.createElement('div');c.className='card';const b=document.createElement('b');b.textContent=title;c.appendChild(b);const l=document.createElement('label');l.textContent='Nominal';c.appendChild(l);
+  const mk=(v,cb,mode)=>{const i=document.createElement('input');i.value=v;i.inputMode=mode;i.enterKeyHint='next';i.oninput=()=>cb(i.value);i.onkeydown=hk;HXI.push(i);return i};
+  c.appendChild(mk(o.n,x=>{o.n=x},'text'));const g=document.createElement('div');g.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px';
+  for(let k=0;k<len;k++){const w=document.createElement('div'),lb=document.createElement('label');lb.textContent='Lectura '+(k+1);w.append(lb,mk(o.l[k],x=>{o.l[k]=x},'decimal'));g.appendChild(w)}c.appendChild(g);B.appendChild(c)};
+ blk('Repetibilidad (1)',RP[0],10);blk('Repetibilidad (2)',RP[1],10);blk('Excentricidad',EX,6)}
+function hk(e){const i=ord.indexOf(e.target);if(e.key==='Enter'||(e.key==='Tab'&&!e.shiftKey)){const nx=ord[i+1];if(nx){e.preventDefault();nx.focus();nx.select()}else if(e.key==='Enter'){e.preventDefault();e.target.blur()}}}
+function hp(i){const a=HL[i].map(hnum).filter(x=>!isNaN(x)),c=$('hp'+i);if(c)c.textContent=a.length?String(+(a.reduce((s,x)=>s+x,0)/a.length).toFixed(6)):''}
+function hb(){const n=+$('hn').value,r=+$('hr').value,m=$('hm').value;
+ while(HN.length<n)HN.push('');HN.length=n;while(HL.length<n)HL.push([]);HL.length=n;HL.forEach(a=>{while(a.length<r)a.push('');a.length=r});
+ const T=$('ht');T.innerHTML='';const hd=document.createElement('tr');
+ ['Nominal',...Array.from({length:r},(_,k)=>'Lect. '+(k+1)+(m==='a'?(k%2?' ↓':' ↑'):'')),'Prom.'].forEach(t=>{const th=document.createElement('th');th.textContent=t;hd.appendChild(th)});T.appendChild(hd);
+ const cell=(tr,val,mode,cb)=>{const td=document.createElement('td'),i=document.createElement('input');i.value=val;i.inputMode=mode;i.enterKeyHint='next';i.style.minWidth='70px';i.oninput=()=>cb(i.value);i.onkeydown=hk;td.appendChild(i);tr.appendChild(td);return i};
+ const NI=[],RI=[];
+ for(let i=0;i<n;i++){const tr=document.createElement('tr');NI[i]=cell(tr,HN[i],'text',x=>HN[i]=x);RI[i]=[];for(let k=0;k<r;k++)RI[i][k]=cell(tr,HL[i][k],'decimal',x=>{HL[i][k]=x;hp(i)});const td=document.createElement('td');td.id='hp'+i;tr.appendChild(td);T.appendChild(tr);hp(i)}
+ ord=[...NI];if(m==='n')for(let i=0;i<n;i++)ord.push(...RI[i]);else for(let k=0;k<r;k++)for(let j=0;j<n;j++)ord.push(RI[k%2?n-1-j:j][k]);
+ if(HM==='bas')ord.push(...HXI);$('hh').textContent=m==='n'?'Captura primero los nominales; luego todas las lecturas de cada nominal antes de pasar al siguiente. Enter pasa a la siguiente casilla.':'Captura primero los nominales. Lectura 1 ↑ va de menor a mayor, lectura 2 ↓ de mayor a menor, y así sucesivamente. Enter sigue ese orden.'}
+async function hx(){const w=new ExcelJS.Workbook(),s=w.addWorksheet(HM==='bas'?'Básculas':'Lecturas'),m=$('hm').value,r=+$('hr').value,B={bold:true},cols=n=>Array.from({length:n},(_,k)=>'Lectura '+(k+1));
+ s.addRow([HM==='bas'?'HOJA DE LECTURAS - BÁSCULAS':'HOJA DE LECTURAS']).font={bold:true,size:14};s.addRow(['Título de la calibración',$('htt').value]);s.addRow(['Fecha',ssD($('hdt').value)]);s.addRow([]);
+ s.addRow(['Condición','Inicial','Final','Unidad']).font=B;
+ [['Temperatura',0],['Humedad',1],['Presión',2]].forEach(([t,i])=>s.addRow([t,hv($('c'+i+'i').value),hv($('c'+i+'f').value),$('c'+i+'u').value]));
+ s.addRow([]);s.addRow(['Orden de lecturas',m==='a'?'Ascendente / descendente':'Nominal por nominal']);s.addRow([]);
+ s.addRow(['Nominal',...Array.from({length:r},(_,k)=>'Lectura '+(k+1)+(m==='a'?(k%2?' (desc.)':' (asc.)'):'')),'Promedio']).font=B;
+ HN.forEach((nm,i)=>{const vals=HL[i].map(hv),ok=vals.filter(x=>typeof x==='number');s.addRow([hv(nm),...vals,ok.length?ok.reduce((a,b)=>a+b,0)/ok.length:''])});
+ if(HM==='bas'){s.addRow([]);s.addRow(['REPETIBILIDAD']).font=B;RP.forEach(o=>{s.addRow(['Nominal',...cols(10)]).font=B;s.addRow([hv(o.n),...o.l.map(hv)])});s.addRow([]);s.addRow(['EXCENTRICIDAD']).font=B;s.addRow(['Nominal',...cols(6)]).font=B;s.addRow([hv(EX.n),...EX.l.map(hv)])}
+ s.columns.forEach(c=>c.width=16);s.getColumn(1).width=26;save('hoja_de_lecturas'+(HM==='bas'?'_basculas':'')+'.xlsx',new Blob([await w.xlsx.writeBuffer()]))}
+
+/* ---- Tetris ---- */
+const TW=10,TH=20,SH=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]],[[0,1,1],[1,1,0]],[[1,1,0],[0,1,1]]],TC=['#00bcd4','#fdd835','#8e24aa','#1e88e5','#fb8c00','#43a047','#e53935'];
+let tb=Array.from({length:TH},()=>Array(TW).fill(-1)),pc=null,tsc=0,tln=0,tmr=0,trun=false,mem=[];
+try{mem=JSON.parse(localStorage.getItem('tetrisRec')||'[]')}catch(e){}
+function tHit(m,x,y){for(let r=0;r<m.length;r++)for(let c=0;c<m[r].length;c++)if(m[r][c]){const X=x+c,Y=y+r;if(X<0||X>=TW||Y>=TH||(Y>=0&&tb[Y][X]>=0))return true}return false}
+function tSpawn(){const i=Math.random()*7|0;pc={m:SH[i].map(r=>[...r]),c:i,x:3,y:0};if(tHit(pc.m,pc.x,pc.y))tEnd()}
+function tNew(){clearTimeout(tmr);tb=Array.from({length:TH},()=>Array(TW).fill(-1));tsc=0;tln=0;trun=true;$('tov').style.display='none';tSpawn();tDraw();tTick()}
+function tTick(){clearTimeout(tmr);if(!trun)return;tMove(0,1);tmr=setTimeout(tTick,Math.max(90,700-Math.floor(tln/10)*60))}
+function tMove(dx,dy){if(!trun)return;if(!tHit(pc.m,pc.x+dx,pc.y+dy)){pc.x+=dx;pc.y+=dy}else if(dy)tLock();tDraw()}
+function tLock(){pc.m.forEach((row,r)=>row.forEach((v,c)=>{if(v&&pc.y+r>=0)tb[pc.y+r][pc.x+c]=pc.c}));const keep=tb.filter(r=>r.some(v=>v<0)),n=TH-keep.length;tb=[...Array.from({length:n},()=>Array(TW).fill(-1)),...keep];tln+=n;tsc+=10+[0,100,300,500,800][n]*(1+Math.floor(tln/10));tSpawn()}
+function tRot(){const m=pc.m[0].map((_,i)=>pc.m.map(r=>r[i]).reverse());for(const k of [0,-1,1,-2,2])if(!tHit(m,pc.x+k,pc.y)){pc.m=m;pc.x+=k;break}tDraw()}
+function tDrop(){while(!tHit(pc.m,pc.x,pc.y+1))pc.y++;tLock();tDraw()}
+function tAct(a){if(!trun)return;({l:()=>tMove(-1,0),r:()=>tMove(1,0),d:()=>tMove(0,1),u:tRot,s:tDrop})[a]()}
+function tDraw(){const x=$('tc').getContext('2d');x.clearRect(0,0,300,600);const cell=(c,r,i)=>{x.fillStyle=TC[i];x.fillRect(c*30+1,r*30+1,28,28)};
+ tb.forEach((row,r)=>row.forEach((v,c)=>{if(v>=0)cell(c,r,v)}));if(pc&&trun)pc.m.forEach((row,r)=>row.forEach((v,c)=>{if(v)cell(pc.x+c,pc.y+r,pc.c)}));
+ $('tinfo').textContent='Puntos: '+tsc+' · Líneas: '+tln+' · Récord: '+(mem[0]?mem[0].n+' '+mem[0].s:'-')}
+function tEnd(){trun=false;clearTimeout(tmr);$('tos').textContent='Puntos: '+tsc;$('tov').style.display='block'}
+function tStop(){trun=false;clearTimeout(tmr)}
+function tSave(){mem.push({n:$('tn').value.trim()||'Anónimo',s:tsc});mem.sort((a,b)=>b.s-a.s);mem=mem.slice(0,10);try{localStorage.setItem('tetrisRec',JSON.stringify(mem))}catch(e){}$('tov').style.display='none';tList();tDraw()}
+function tList(){const L=$('trl');L.innerHTML='';mem.slice(0,5).forEach((r,i)=>{const d=document.createElement('div');d.className='msg';d.textContent=(i+1)+'. '+r.n+' — '+r.s;L.appendChild(d)});if(!mem.length)L.textContent='Sin récords todavía.'}
+document.addEventListener('keydown',e=>{if(!$('tet').classList.contains('on')||e.target.tagName==='INPUT')return;const m={ArrowLeft:'l',ArrowRight:'r',ArrowDown:'d',ArrowUp:'u',' ':'s'}[e.key];if(m){e.preventDefault();tAct(m)}});
+
+/* ---- Fechas ---- */
+function calc(){const v=$('fd').value,n=parseInt($('fn').value,10);if(!v||isNaN(n)){$('fr').textContent='Elige una fecha y escribe los días.';return}const [y,m,d]=v.split('-').map(Number),r=new Date(y,m-1,d+n);$('fr').textContent='Fecha futura: '+fmt(r)}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
